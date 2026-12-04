@@ -40,6 +40,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.client.reactive.ReactorClientHttpConnector;
+import org.springframework.http.codec.json.Jackson2JsonDecoder;
+import org.springframework.http.codec.json.Jackson2JsonEncoder;
 import org.springframework.web.reactive.function.client.ExchangeFilterFunction;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
@@ -411,7 +413,14 @@ public class RapidClientImpl implements RapidClient {
                     .secure(ssl -> ssl.sslContext(sslContext));
             WebClient.Builder clientBuilder = WebClient.builder()
                     .baseUrl(webUrl)
-                    .clientConnector(new ReactorClientHttpConnector(httpClient));
+                    .clientConnector(new ReactorClientHttpConnector(httpClient))
+                    .codecs(codecs -> {
+                        // explicitly configure Jackson 2 so we continue to stay on it,
+                        // even in a Boot 4 environment with Jackson 3 available on
+                        // the classpath
+                        codecs.defaultCodecs().jackson2JsonEncoder(new Jackson2JsonEncoder());
+                        codecs.defaultCodecs().jackson2JsonDecoder(new Jackson2JsonDecoder());
+                    });
             addAuthorizationHeaders(clientBuilder);
             addAdditionalHeaders(clientBuilder);
 
