@@ -6,7 +6,8 @@
 
     <groupId>nz.net.charge</groupId>
     <artifactId>eway-rapid-java</artifactId>
-    <version>2.1.0</version>
+    <!-- aligned with major Boot version that this library is compatible with -->
+    <version>4.0.0</version>
     <packaging>jar</packaging>
 
     <name>eWAY Rapid API Library</name>
