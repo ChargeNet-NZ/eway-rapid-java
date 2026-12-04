@@ -54,6 +54,7 @@
         <jackson-bom.version>2.21.8</jackson-bom.version>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
+        <netty.version>4.1.141.Final</netty.version>
         <reactor-netty.version>1.2.18</reactor-netty.version>
         <slf4j.version>2.0.18</slf4j.version>
         <spring-framework.version>6.2.19</spring-framework.version>
@@ -65,6 +66,13 @@
                 <groupId>com.fasterxml.jackson</groupId>
                 <artifactId>jackson-bom</artifactId>
                 <version>${jackson-bom.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-bom</artifactId>
+                <version>${netty.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
