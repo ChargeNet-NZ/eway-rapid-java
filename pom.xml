@@ -48,14 +48,15 @@
             <url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>
         </repository>
     </distributionManagement>
-    
+
     <properties>
         <commons-lang3.version>3.18.0</commons-lang3.version>
         <jackson-bom.version>2.15.0</jackson-bom.version>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
+        <reactor-netty.version>1.1.13</reactor-netty.version>
         <slf4j.version>1.7.36</slf4j.version>
-        <spring-boot.version>3.0.13</spring-boot.version>
+        <spring-framework.version>6.0.14</spring-framework.version>
     </properties>
 
     <dependencies>
@@ -70,12 +71,20 @@
             <version>1.11.0</version>
         </dependency>
 
-        <!-- A bundle containing code of all jar-based modules that provide JAX-RS
-        and WebFlux related features -->
         <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-webflux</artifactId>
-            <version>${spring-boot.version}</version>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-webflux</artifactId>
+            <version>${spring-framework.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context</artifactId>
+            <version>${spring-framework.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.projectreactor.netty</groupId>
+            <artifactId>reactor-netty-http</artifactId>
+            <version>${reactor-netty.version}</version>
         </dependency>
         <!-- The Commons IO library contains utility classes, stream implementations,
         file filters, file comparators, endian transformation classes, and much more -->
