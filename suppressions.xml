@@ -1,39 +1,3 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.3.xsd">
-    <suppress until="2027-03-01Z">
-        <notes><![CDATA[
-        Spring Framework 6.2.19
-        These are fixed in 6.2.20, which is not published to Maven Central, and in 7.0.9.
-        They cover Spring MVC and view rendering, WebFlux server endpoints, SSE, WebSocket,
-        multipart reading, SpEL evaluation, data binding, RSocket and FreeMarker.
-        We are not affected as this library only uses the WebClient HTTP client.
-        ]]></notes>
-        <packageUrl regex="true">^pkg:maven/org\.springframework/spring\-.*@.*$</packageUrl>
-        <cve>CVE-2026-47883</cve>
-        <cve>CVE-2026-47884</cve>
-        <cve>CVE-2026-47885</cve>
-        <cve>CVE-2026-47886</cve>
-        <cve>CVE-2026-47887</cve>
-        <cve>CVE-2026-47888</cve>
-        <cve>CVE-2026-47889</cve>
-        <cve>CVE-2026-47890</cve>
-        <cve>CVE-2026-47891</cve>
-        <cve>CVE-2026-47892</cve>
-        <cve>CVE-2026-47893</cve>
-        <cve>CVE-2026-59280</cve>
-        <cve>CVE-2026-59281</cve>
-        <cve>CVE-2026-59282</cve>
-        <cve>CVE-2026-59283</cve>
-        <cve>CVE-2026-59313</cve>
-    </suppress>
-    <suppress until="2027-03-01Z">
-        <notes><![CDATA[
-        Reactor Netty 1.2.18
-        This is fixed in 1.2.19, which is not published to Maven Central, and in 1.3.7.
-        It is an HTTP server issue (memory use with pipelined requests).
-        We are not affected as this library only uses the HTTP client.
-        ]]></notes>
-        <packageUrl regex="true">^pkg:maven/io\.projectreactor\.netty/reactor\-netty.*@.*$</packageUrl>
-        <cve>CVE-2026-47874</cve>
-    </suppress>
 </suppressions>
