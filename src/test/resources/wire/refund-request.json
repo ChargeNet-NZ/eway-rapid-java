@@ -1,0 +1,47 @@
+{
+  "Customer": {
+    "TokenCustomerID": null,
+    "Reference": null,
+    "Title": "Mr.",
+    "FirstName": "John",
+    "LastName": "Smith",
+    "CompanyName": "eWay",
+    "JobDescription": "Java Developer",
+    "Street1": "Level 5",
+    "Street2": "369 Queen Street",
+    "City": "Sydney",
+    "State": "NSW",
+    "PostalCode": "2000",
+    "Country": "Au",
+    "Email": "test@example.org",
+    "Phone": "0123456789",
+    "Mobile": "0123456789",
+    "Comments": null,
+    "Fax": null,
+    "Url": "http://www.ewaypayments.com",
+    "CardNumber": "4444333322221111",
+    "CardName": "John Smith",
+    "CardExpiryMonth": 12,
+    "CardExpiryYear": 30,
+    "IsActive": null,
+    "CardDetails": {
+      "Name": "John Smith",
+      "Number": "4444333322221111",
+      "ExpiryMonth": "12",
+      "ExpiryYear": "30",
+      "CardType": 0,
+      "CVN": "123"
+    }
+  },
+  "ShippingAddress": {},
+  "Refund": {
+    "TransactionID": "11735641",
+    "TotalAmount": 1000,
+    "InvoiceNumber": "Inv 21540",
+    "InvoiceDescription": "Individual Invoice Description",
+    "InvoiceReference": "513456",
+    "CurrencyCode": "AUD"
+  },
+  "LineItems": [],
+  "Options": []
+}

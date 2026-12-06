@@ -1,0 +1,73 @@
+{
+  "Customer": {
+    "TokenCustomerID": null,
+    "Reference": null,
+    "Title": "Mr.",
+    "FirstName": "John",
+    "LastName": "Smith",
+    "CompanyName": "eWay",
+    "JobDescription": "Java Developer",
+    "Street1": "Level 5",
+    "Street2": "369 Queen Street",
+    "City": "Sydney",
+    "State": "NSW",
+    "PostalCode": "2000",
+    "Country": "Au",
+    "Email": "test@example.org",
+    "Phone": "0123456789",
+    "Mobile": "0123456789",
+    "Comments": null,
+    "Fax": null,
+    "Url": "http://www.ewaypayments.com",
+    "IsActive": null,
+    "CardDetails": {
+      "Name": "John Smith",
+      "Number": "4444333322221111",
+      "ExpiryMonth": "12",
+      "ExpiryYear": "30",
+      "CardType": 0,
+      "CVN": "123"
+    }
+  },
+  "ShippingAddress": {
+    "FirstName": "Mr",
+    "Street1": "Level 5",
+    "Street2": "369 Queen Street",
+    "City": "Sydney",
+    "State": "NSW",
+    "Country": "Au",
+    "PostalCode": "2000",
+    "Email": "test@example.org",
+    "ShippingMethod": "NextDay"
+  },
+  "Items": [
+    {
+      "SKU": "12345678901234567890",
+      "Description": "Item Description 1",
+      "Quantity": 1,
+      "UnitCost": 400,
+      "Tax": 100,
+      "Total": 500
+    }
+  ],
+  "Options": [
+    {
+      "Value": "Option 1"
+    },
+    {
+      "Value": "Option 2"
+    }
+  ],
+  "Payment": {
+    "TotalAmount": 1000,
+    "InvoiceNumber": "Inv 21540",
+    "InvoiceDescription": "Individual Invoice Description",
+    "InvoiceReference": "513456",
+    "CurrencyCode": "AUD"
+  },
+  "Method": "ProcessPayment",
+  "TransactionType": "Purchase",
+  "DeviceID": "546545",
+  "PartnerID": "9889897",
+  "RedirectUrl": "http://www.eway.com.au"
+}
