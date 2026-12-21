@@ -416,7 +416,20 @@ public class RapidClientImpl implements RapidClient {
                     .protocols("TLSv1.2")
                     .build();
 
-            final HttpClient httpClient = HttpClient.create()
+            // We leaked HTTP connections here, so please be careful when changing this code,
+            // and check the commit message for a more full explanation.
+            //
+            // More or less: HttpClient.create attempts to reuse a connection from an internal
+            // pool; if there are no available connections, it makes a new one.  When it makes
+            // a new one, it keys it with the SSLContext.  We're making an SSLContext per request,
+            // so... we end up making a new connection every time, which the (unbounded) pool
+            // never reuses and never deletes.
+            //
+            // newConnection doesn't have that semantic.  It does mean we never reuse connections,
+            // and never pool connections, which might be a good thing to do in the future (or not!
+            // reusing connections might mean that if eWAY latency goes up, we exhaust the pool
+            // and things break?)
+            final HttpClient httpClient = HttpClient.newConnection()
                     .secure(ssl -> ssl.sslContext(sslContext));
             WebClient.Builder clientBuilder = WebClient.builder()
                     .baseUrl(webUrl)
