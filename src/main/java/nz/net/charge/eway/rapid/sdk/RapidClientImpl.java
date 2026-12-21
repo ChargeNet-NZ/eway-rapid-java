@@ -49,6 +49,7 @@ import reactor.netty.http.client.HttpClient;
 
 import javax.net.ssl.SSLException;
 import java.lang.reflect.InvocationTargetException;
+import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLConnection;
 import java.security.KeyManagementException;
@@ -191,7 +192,13 @@ public class RapidClientImpl implements RapidClient {
         URL url = new URL(endpointUrl);
 
         URLConnection conn = url.openConnection();
-        conn.connect();
+        try {
+            conn.connect();
+        } finally {
+            if (conn instanceof HttpURLConnection httpConn) {
+                httpConn.disconnect();
+            }
+        }
     }
 
     public Mono<CreateTransactionResponse> create(PaymentMethod paymentMethod, Transaction transaction) {
