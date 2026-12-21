@@ -30,8 +30,9 @@ public class ResourceUtil {
      */
     public static Properties loadProperies(String fileName) throws Exception {
         Properties prop = new Properties();
-        InputStream input = ResourceUtil.class.getClassLoader().getResourceAsStream(fileName);
-        prop.load(input);
+        try (InputStream input = ResourceUtil.class.getClassLoader().getResourceAsStream(fileName)) {
+            prop.load(input);
+        }
         return prop;
     }
 
