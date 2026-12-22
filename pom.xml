@@ -52,15 +52,15 @@
 
     <properties>
         <commons-lang3.version>3.21.0</commons-lang3.version>
-        <jackson-bom.version>2.21.8</jackson-bom.version>
-        <jackson3.version>3.1.8</jackson3.version>
+        <jackson-bom.version>2.21.9</jackson-bom.version>
+        <jackson3.version>3.1.9</jackson3.version>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
-        <reactor-netty.version>1.4.0</reactor-netty.version>
+        <reactor-netty.version>1.4.1</reactor-netty.version>
         <!-- Since Failsafe 3.6, -DskipTests no longer skips the integration tests, which call the eWAY sandbox -->
         <skipITs>${skipTests}</skipITs>
         <slf4j.version>2.0.20</slf4j.version>
-        <spring-framework.version>7.1.0</spring-framework.version>
+        <spring-framework.version>7.1.1</spring-framework.version>
     </properties>
 
     <dependencyManagement>
