@@ -7,7 +7,7 @@
     <groupId>nz.net.charge</groupId>
     <artifactId>eway-rapid-java</artifactId>
     <!-- aligned with major Boot version that this library is compatible with -->
-    <version>4.0.0</version>
+    <version>4.2.1</version>
     <packaging>jar</packaging>
 
     <name>eWAY Rapid API Library</name>
@@ -51,14 +51,16 @@
     </distributionManagement>
 
     <properties>
-        <commons-lang3.version>3.19.0</commons-lang3.version>
-        <jackson-bom.version>2.21.8</jackson-bom.version>
-        <jackson3.version>3.1.8</jackson3.version>
+        <commons-lang3.version>3.21.0</commons-lang3.version>
+        <jackson-bom.version>2.21.9</jackson-bom.version>
+        <jackson3.version>3.1.9</jackson3.version>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
-        <reactor-netty.version>1.3.9</reactor-netty.version>
+        <reactor-netty.version>1.4.1</reactor-netty.version>
+        <!-- Since Failsafe 3.6, -DskipTests no longer skips the integration tests, which call the eWAY sandbox -->
+        <skipITs>${skipTests}</skipITs>
         <slf4j.version>2.0.20</slf4j.version>
-        <spring-framework.version>7.0.11</spring-framework.version>
+        <spring-framework.version>7.1.1</spring-framework.version>
     </properties>
 
     <dependencyManagement>
@@ -112,7 +114,7 @@
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
-            <version>6.0.3</version>
+            <version>6.1.3</version>
             <scope>test</scope>
         </dependency>
         <!-- JUnit assertion library -->
@@ -202,7 +204,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.5.6</version>
+                <version>3.6.1</version>
                 <configuration>
                     <includes>
                         <include>**/message/**/*Test.java</include>
@@ -217,7 +219,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-failsafe-plugin</artifactId>
-                <version>3.5.6</version>
+                <version>3.6.1</version>
                 <executions>
                     <execution>
                         <goals>
@@ -264,7 +266,7 @@
             <plugin>
                 <groupId>org.owasp</groupId>
                 <artifactId>dependency-check-maven</artifactId>
-                <version>12.1.8</version>
+                <version>12.2.2</version>
                 <configuration>
                     <!-- PCI-DSS 11.2.3 fobids CVSS 4 or greater -->
                     <failBuildOnCVSS>4</failBuildOnCVSS>
